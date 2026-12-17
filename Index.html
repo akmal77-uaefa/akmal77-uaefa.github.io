@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سوق ويفة</title><script src="https://sdk.minepi.com/pi-sdk.js"></script><style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f6f5f2;color:#1c1c1c}
+header{background:#0f766e;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:17px;margin:0}
+#u{font-size:12px;opacity:.9}
+main{padding:12px;max-width:560px;margin:auto}
+input,select,button{font:inherit;width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+button{background:#0f766e;color:#fff;border:0;font-weight:600}
+.c{background:#fff;border:1px solid #e5e2dc;border-radius:10px;padding:10px;margin:8px 0}
+.s{color:#666;font-size:13px}
+h2{font-size:15px;margin:16px 0 6px}
+</style></head><body>
+<header><h1>سوق ويفة</h1><button id="a" style="width:auto;padding:8px 12px;background:#fff;color:#0f766e">دخول بـ Pi</button></header>
+<div id="u" style="text-align:center;padding:6px;background:#0b5f59;color:#fff"></div>
+<main>
+<input id="t" placeholder="اسم الكتاب أو المذكرة">
+<select id="y"><option>أولى ابتدائي</option><option>ثانية ابتدائي</option><option>ثالثة ابتدائي</option><option>رابعة ابتدائي</option><option>خامسة ابتدائي</option><option>سادسة ابتدائي</option><option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option><option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option></select>
+<input id="s" placeholder="المادة">
+<select id="k"><option>تبديل</option><option>بيع</option><option>تبرع</option></select>
+<button id="add">أضف إعلان</button>
+<h2>الإعلانات</h2>
+<div id="l"></div>
+</main>
+<script>
+var K='vw',d=JSON.parse(localStorage.getItem(K)||'[]');
+function r(){document.getElementById('l').innerHTML=d.length?d.map(function(x,i){return '<div class="c"><b>'+x.t+'</b><div class="s">'+x.y+' · '+x.s+' · '+x.k+'</div></div>'}).join(''):'<p class="s">لا توجد إعلانات بعد.</p>'}
+document.getElementById('add').onclick=function(){
+var t=document.getElementById('t').value.trim(),s=document.getElementById('s').value.trim();
+if(!t){alert('اكتب اسم الكتاب');return}
+d.unshift({t:t,s:s||'—',y:document.getElementById('y').value,k:document.getElementById('k').value});
+localStorage.setItem(K,JSON.stringify(d));r();
+document.getElementById('t').value='';document.getElementById('s').value='';
+};
+document.getElementById('a').onclick=function(){
+var u=document.getElementById('u');
+if(!window.Pi){u.textContent='افتح التطبيق داخل Pi Browser';return}
+Pi.init({version:'2.0'});
+Pi.authenticate(['username'],function(){}).then(function(r){u.textContent='مرحبًا @'+r.user.username}).catch(function(){u.textContent='تعذر الدخول بحساب Pi'});
+};
+r();
+</script></body></html>
